@@ -1,0 +1,528 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>에스프리필라테스 | 신규 회원 사전 설문 (크림·딥세이지)</title>
+<style>
+  :root {
+    --bg: #F6F4EE;
+    --surface: #FFFFFF;
+    --surface-2: #EFECE3;
+    --text: #1F2622;
+    --muted: #666F6A;
+    --border: #E2DDD2;
+    --accent: #2D5A47;
+    --accent-soft: #E5EFEA;
+    --accent-text: #FFFFFF;
+    --badge-bg: #EAE4D5;
+    --badge-text: #594C32;
+    --danger: #B84A39;
+    --shadow: 0 4px 18px rgba(31, 38, 34, 0.06);
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body {
+    margin: 0; padding: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, sans-serif;
+    line-height: 1.5;
+    overflow-x: hidden;
+  }
+  .wrap {
+    max-width: 620px;
+    margin: 0 auto;
+    padding: 20px 16px calc(108px + env(safe-area-inset-bottom));
+  }
+  .hero {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 24px 20px 20px;
+    box-shadow: var(--shadow);
+    margin-bottom: 14px;
+  }
+  .brand-line {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    color: var(--accent);
+    margin-bottom: 10px;
+  }
+  .brand-dot {
+    width: 7px; height: 7px; border-radius: 50%; background: var(--accent);
+  }
+  .hero h1 {
+    margin: 0 0 10px;
+    font-size: 24px;
+    font-weight: 800;
+    letter-spacing: -0.025em;
+    line-height: 1.3;
+    word-break: keep-all;
+  }
+  .hero p {
+    margin: 0 0 14px;
+    font-size: 13.5px;
+    color: var(--muted);
+    word-break: keep-all;
+  }
+  .hero-pill {
+    display: block;
+    text-align: center;
+    padding: 9px 12px;
+    border-radius: 999px;
+    border: 1px solid var(--border);
+    background: var(--bg);
+    font-size: 12.5px;
+    font-weight: 600;
+    color: var(--muted);
+  }
+  .section {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    padding: 20px 18px;
+    box-shadow: var(--shadow);
+    margin-bottom: 14px;
+  }
+  .sec-title {
+    margin: 0 0 4px;
+    font-size: 17px;
+    font-weight: 700;
+    letter-spacing: -0.015em;
+  }
+  .sec-desc {
+    margin: 0 0 14px;
+    font-size: 12.5px;
+    color: var(--muted);
+  }
+  .field { margin-bottom: 14px; }
+  .field:last-child { margin-bottom: 0; }
+  .field label {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 13.5px;
+    font-weight: 700;
+    margin-bottom: 6px;
+    flex-wrap: wrap;
+  }
+  .req {
+    font-size: 11px;
+    font-weight: 700;
+    padding: 2px 7px;
+    border-radius: 999px;
+    background: var(--accent-soft);
+    color: var(--accent);
+  }
+  .hint {
+    font-size: 12px;
+    color: var(--muted);
+    margin: -2px 0 7px;
+  }
+  input[type="text"], input[type="tel"], select, textarea {
+    width: 100%;
+    min-height: 46px;
+    padding: 11px 13px;
+    border-radius: 12px;
+    border: 1px solid var(--border);
+    background: var(--bg);
+    color: var(--text);
+    font-size: 14.5px;
+    font-family: inherit;
+    outline: none;
+    transition: border-color 0.15s ease;
+  }
+  input:focus, select:focus, textarea:focus {
+    border-color: var(--accent);
+  }
+  textarea {
+    min-height: 82px;
+    resize: vertical;
+  }
+  .row-2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+  .chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+  }
+  .chip {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 40px;
+    padding: 8px 13px;
+    border-radius: 999px;
+    border: 1px solid var(--border);
+    background: var(--bg);
+    color: var(--text);
+    font-size: 13px;
+    font-weight: 500;
+    font-family: inherit;
+    cursor: pointer;
+    transition: all 0.15s ease;
+  }
+  .chip.selected {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: var(--accent-text);
+    font-weight: 600;
+  }
+  .sticky-bar {
+    position: fixed;
+    left: 0; right: 0; bottom: 0;
+    background: rgba(246, 244, 238, 0.94);
+    backdrop-filter: blur(10px);
+    border-top: 1px solid var(--border);
+    padding: 12px 16px calc(14px + env(safe-area-inset-bottom));
+    z-index: 20;
+  }
+  .sticky-inner {
+    max-width: 620px;
+    margin: 0 auto;
+  }
+  .sticky-note {
+    font-size: 11.5px;
+    color: var(--muted);
+    margin-bottom: 8px;
+  }
+  .submit-btn {
+    width: 100%;
+    min-height: 48px;
+    border: none;
+    border-radius: 13px;
+    background: var(--accent);
+    color: var(--accent-text);
+    font-size: 15.5px;
+    font-weight: 700;
+    font-family: inherit;
+    cursor: pointer;
+  }
+  .submit-btn:active { opacity: 0.9; }
+  .submit-btn:disabled { opacity: 0.6; cursor: default; }
+
+  .error-msg {
+    display: none;
+    margin-bottom: 8px;
+    font-size: 12.5px;
+    color: var(--danger);
+    font-weight: 600;
+  }
+  .done-card {
+    display: none;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 40px 22px;
+    text-align: center;
+    box-shadow: var(--shadow);
+  }
+  .done-card h2 {
+    margin: 0 0 8px;
+    font-size: 21px;
+    color: var(--accent);
+  }
+  .done-card p {
+    margin: 0;
+    font-size: 14px;
+    color: var(--muted);
+    word-break: keep-all;
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="hero">
+    <div class="brand-line"><span class="brand-dot"></span>ESPRIT PILATES · NEW MEMBER PROFILE</div>
+    <h1>회원님께 꼭 맞는 수업을 위해,<br>간단한 사전 설문을 부탁드립니다</h1>
+    <p>에스프리필라테스는 정해진 동작을 똑같이 진행하지 않고, 회원님의 체형과 컨디션, 운동 목적을 바탕으로 맞춤 케어를 준비합니다. 편하게 작성해 주시면 첫 수업부터 훨씬 알차게 도와드릴게요.</p>
+    <div class="hero-pill">약 1~2분 소요 · 신규 등록 회원님 작성</div>
+  </header>
+
+  <form id="surveyForm">
+    <section class="section">
+      <h2 class="sec-title">1. 기본 정보</h2>
+      <p class="sec-desc">수업 안내 및 회원 확인을 위해 정확히 입력해 주세요.</p>
+      <div class="field">
+        <label for="name">성함 <span class="req">필수</span></label>
+        <input type="text" id="name" name="name" placeholder="예: 김에스프리" required>
+      </div>
+      <div class="field">
+        <label for="phone">연락처 <span class="req">필수</span></label>
+        <input type="tel" id="phone" name="phone" placeholder="예: 010-1234-5678" required>
+      </div>
+      <div class="field">
+        <label for="gender">성별 <span class="req">필수</span></label>
+        <select id="gender" name="gender" required>
+          <option value="">선택</option>
+          <option value="여성">여성</option>
+          <option value="남성">남성</option>
+        </select>
+      </div>
+      <div class="row-2">
+        <div class="field">
+          <label for="birthDate">생년월일 <span class="req">필수</span></label>
+          <input type="text" id="birthDate" name="birthDate" placeholder="예: 1995-03-14" inputmode="numeric" maxlength="10" required>
+        </div>
+        <div class="field">
+          <label for="age">나이 (만) <span class="req">필수</span></label>
+          <input type="text" id="age" name="age" placeholder="예: 만 31세" required>
+        </div>
+      </div>
+      <p class="hint" style="margin-top:-8px;">생년월일 8자리(예: 19950314)를 입력하면 나이가 자동 계산돼요. 스튜디오메이트 등록에 사용됩니다.</p>
+    </section>
+
+    <section class="section">
+      <h2 class="sec-title">2. 운동 경험 & 목적</h2>
+      <p class="sec-desc">회원님 수준과 목표에 맞는 난이도를 미리 준비합니다.</p>
+      <div class="field">
+        <label for="pilatesExp">필라테스 경험 <span class="req">필수</span></label>
+        <select id="pilatesExp" name="pilatesExp" required>
+          <option value="">선택</option>
+          <option value="처음이에요 (입문)">처음이에요 (입문)</option>
+          <option value="3개월 미만">3개월 미만</option>
+          <option value="3~6개월">3~6개월</option>
+          <option value="6개월~1년">6개월~1년</option>
+          <option value="1년 이상">1년 이상</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="otherExp">현재 하거나 해보신 다른 운동</label>
+        <input type="text" id="otherExp" name="otherExp" placeholder="예: 헬스, 러닝, 요가, 없음">
+      </div>
+      <div class="field">
+        <label>등록 목적 <span class="req">필수</span></label>
+        <p class="hint">해당하는 항목을 모두 선택해 주세요.</p>
+        <div class="chips" data-group="goals" data-multi="true">
+          <button type="button" class="chip" data-val="체형·자세 교정">체형·자세 교정</button>
+          <button type="button" class="chip" data-val="통증 완화">통증 완화</button>
+          <button type="button" class="chip" data-val="다이어트·체지방 감량">다이어트·체지방 감량</button>
+          <button type="button" class="chip" data-val="근력·코어 강화">근력·코어 강화</button>
+          <button type="button" class="chip" data-val="유연성·스트레칭">유연성·스트레칭</button>
+          <button type="button" class="chip" data-val="산전·산후 관리">산전·산후 관리</button>
+          <button type="button" class="chip" data-val="체력 증진·컨디션 관리">체력 증진·컨디션 관리</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2 class="sec-title">3. 컨디션 & 주의사항</h2>
+      <p class="sec-desc">안전한 수업을 위해 꼭 체크해 주세요.</p>
+      <div class="field">
+        <label>평소 불편하거나 통증이 있는 부위</label>
+        <p class="hint">복수 선택 가능합니다.</p>
+        <div class="chips" data-group="painAreas" data-multi="true">
+          <button type="button" class="chip" data-val="목·어깨">목·어깨</button>
+          <button type="button" class="chip" data-val="등·날개뼈">등·날개뼈</button>
+          <button type="button" class="chip" data-val="허리·골반">허리·골반</button>
+          <button type="button" class="chip" data-val="손목·팔꿈치">손목·팔꿈치</button>
+          <button type="button" class="chip" data-val="무릎·고관절">무릎·고관절</button>
+          <button type="button" class="chip" data-val="발목·발바닥">발목·발바닥</button>
+          <button type="button" class="chip" data-val="특별히 없음">특별히 없음</button>
+        </div>
+      </div>
+      <div class="field">
+        <label for="medicalNote">디스크·수술 이력·질환·임신 여부</label>
+        <textarea id="medicalNote" name="medicalNote" placeholder="강사님이 미리 알고 있어야 할 사항이 있다면 편하게 적어주세요. (예: 허리디스크, 무릎 수술, 임신 16주, 없음)"></textarea>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2 class="sec-title">4. 선호 수업 스타일</h2>
+      <p class="sec-desc">만족도 높은 수업을 위해 취향을 알려주세요.</p>
+      <div class="field">
+        <label>선호 수업 강도 <span class="req">필수</span></label>
+        <div class="chips" data-group="intensity" data-multi="false">
+          <button type="button" class="chip" data-val="부드럽고 시원하게">부드럽고 시원하게</button>
+          <button type="button" class="chip" data-val="적당히 자극 있게">적당히 자극 있게</button>
+          <button type="button" class="chip" data-val="땀 날 만큼 탄탄하게">땀 날 만큼 탄탄하게</button>
+        </div>
+      </div>
+      <div class="field">
+        <label for="classType">희망 수업 형태</label>
+        <select id="classType" name="classType">
+          <option value="">선택</option>
+          <option value="1:1 개인 레슨">1:1 개인 레슨</option>
+          <option value="2:1 듀엣 레슨">2:1 듀엣 레슨</option>
+          <option value="4:1 그룹 레슨">4:1 그룹 레슨</option>
+          <option value="개인+그룹 패키지 레슨">개인+그룹 패키지 레슨</option>
+          <option value="상담 후 결정">상담 후 결정</option>
+        </select>
+      </div>
+      <div class="field">
+        <label>선호 시간대</label>
+        <div class="chips" data-group="timeSlots" data-multi="true">
+          <button type="button" class="chip" data-val="평일 오전">평일 오전</button>
+          <button type="button" class="chip" data-val="평일 오후">평일 오후</button>
+          <button type="button" class="chip" data-val="평일 저녁">평일 저녁</button>
+          <button type="button" class="chip" data-val="토요일 오전">토요일 오전</button>
+        </div>
+      </div>
+      <div class="field">
+        <label for="channel">에스프리필라테스를 알게 된 경로</label>
+        <select id="channel" name="channel">
+          <option value="">선택</option>
+          <option value="네이버 검색·지도">네이버 검색·지도</option>
+          <option value="인스타그램">인스타그램</option>
+          <option value="지인 추천">지인 추천</option>
+          <option value="근처 지나가다">근처 지나가다</option>
+          <option value="기타">기타</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="memo">강사님께 추가로 전하고 싶은 말</label>
+        <textarea id="memo" name="memo" placeholder="궁금한 점이나 바라는 점이 있으면 자유롭게 적어주세요."></textarea>
+      </div>
+    </section>
+  </form>
+
+  <section class="done-card" id="doneCard">
+    <h2>작성 완료되었습니다!</h2>
+    <p id="doneText">소중한 정보 감사합니다. 회원님께 꼭 맞는 첫 수업으로 준비해 기다릴게요.</p>
+  </section>
+</div>
+
+<div class="sticky-bar" id="stickyBar">
+  <div class="sticky-inner">
+    <div class="error-msg" id="errorMsg"></div>
+    <div class="sticky-note">제출된 정보는 회원님 맞춤 수업 구성 및 상담 참고 자료로만 활용됩니다.</div>
+    <button type="button" class="submit-btn" id="submitBtn">제출하기</button>
+  </div>
+</div>
+
+<script>
+(function() {
+  const selections = { goals: [], painAreas: [], intensity: '', timeSlots: [] };
+
+  document.querySelectorAll('.chips').forEach(group => {
+    const key = group.dataset.group;
+    const multi = group.dataset.multi === 'true';
+    group.querySelectorAll('.chip').forEach(chip => {
+      chip.addEventListener('click', () => {
+        const val = chip.dataset.val;
+        if (multi) {
+          chip.classList.toggle('selected');
+          const arr = selections[key];
+          const idx = arr.indexOf(val);
+          if (idx >= 0) arr.splice(idx, 1);
+          else arr.push(val);
+        } else {
+          group.querySelectorAll('.chip').forEach(c => c.classList.remove('selected'));
+          chip.classList.add('selected');
+          selections[key] = val;
+        }
+      });
+    });
+  });
+
+  const birthInput = document.getElementById('birthDate');
+  const ageInput = document.getElementById('age');
+  birthInput.addEventListener('input', () => {
+    const digits = birthInput.value.replace(/\D/g, '').slice(0, 8);
+    if (digits.length === 8) {
+      const y = Number(digits.slice(0, 4));
+      const m = Number(digits.slice(4, 6));
+      const d = Number(digits.slice(6, 8));
+      if (y >= 1900 && y <= new Date().getFullYear() && m >= 1 && m <= 12 && d >= 1 && d <= 31) {
+        birthInput.value = `${y}-${String(m).padStart(2, '0')}-${String(d).padStart(2, '0')}`;
+        const today = new Date();
+        let age = today.getFullYear() - y;
+        const mm = today.getMonth() + 1;
+        const dd = today.getDate();
+        if (mm < m || (mm === m && dd < d)) age--;
+        if (age >= 0 && age < 120) ageInput.value = `만 ${age}세`;
+      }
+    }
+  });
+
+  const btn = document.getElementById('submitBtn');
+  const err = document.getElementById('errorMsg');
+
+  btn.addEventListener('click', () => {
+    const payload = {
+      name: document.getElementById('name').value.trim(),
+      phone: document.getElementById('phone').value.trim(),
+      gender: document.getElementById('gender').value,
+      birthDate: birthInput.value.trim(),
+      age: ageInput.value.trim(),
+      pilatesExp: document.getElementById('pilatesExp').value,
+      otherExp: document.getElementById('otherExp').value.trim(),
+      goals: selections.goals,
+      painAreas: selections.painAreas,
+      medicalNote: document.getElementById('medicalNote').value.trim(),
+      intensity: selections.intensity,
+      classType: document.getElementById('classType').value,
+      timeSlots: selections.timeSlots,
+      channel: document.getElementById('channel').value,
+      memo: document.getElementById('memo').value.trim()
+    };
+
+    err.style.display = 'none';
+    if (!payload.name || !payload.phone || !payload.gender || !payload.birthDate || !payload.age || !payload.pilatesExp) {
+      err.textContent = '필수 항목(성함·연락처·성별·생년월일·나이·필라테스 경험)을 모두 입력해 주세요.';
+      err.style.display = 'block';
+      return;
+    }
+    if (!payload.goals.length) {
+      err.textContent = '등록 목적을 최소 1개 이상 선택해 주세요.';
+      err.style.display = 'block';
+      return;
+    }
+    if (!payload.intensity) {
+      err.textContent = '선호 수업 강도를 선택해 주세요.';
+      err.style.display = 'block';
+      return;
+    }
+
+    btn.disabled = true;
+    btn.textContent = '제출 중...';
+
+    const showDone = (preview) => {
+      document.getElementById('surveyForm').style.display = 'none';
+      document.getElementById('stickyBar').style.display = 'none';
+      document.getElementById('doneCard').style.display = 'block';
+      if (preview) {
+        document.getElementById('doneText').textContent = '미리보기 화면이라 실제 시트에는 저장되지 않았어요. 배포하시면 구글 시트에 바로 한 줄씩 저장됩니다!';
+      }
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    };
+
+    const ENDPOINT = 'https://script.google.com/macros/s/AKfycbzFRXnzLc_Vzfg9dkpiPyV3fVby7nltClaWM_1frTzTLCNQAm5DmudBeXnezvlqaZ81/exec';
+
+    if (typeof google !== 'undefined' && google.script && google.script.run) {
+      google.script.run
+        .withSuccessHandler(() => showDone(false))
+        .withFailureHandler(() => {
+          btn.disabled = false;
+          btn.textContent = '제출하기';
+          err.textContent = '저장 중 오류가 발생했어요. 잠시 후 다시 시도해 주세요.';
+          err.style.display = 'block';
+        })
+        .submitSurvey(payload);
+    } else {
+      fetch(ENDPOINT, {
+        method: 'POST',
+        mode: 'no-cors',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify(payload)
+      })
+        .then(() => showDone(false))
+        .catch(() => {
+          btn.disabled = false;
+          btn.textContent = '제출하기';
+          err.textContent = '저장 중 오류가 발생했어요. 잠시 후 다시 시도해 주세요.';
+          err.style.display = 'block';
+        });
+    }
+  });
+})();
+</script>
+</body>
+</html>
