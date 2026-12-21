@@ -359,15 +359,9 @@
         </select>
       </div>
       <div class="field">
-        <label>선호 시간대</label>
-        <p class="hint">개인 레슨인 경우에만 선택해 주세요.</p>
-        <div class="chips" data-group="timeSlots" data-multi="true">
-          <button type="button" class="chip" data-val="평일 오전">평일 오전</button>
-          <button type="button" class="chip" data-val="평일 오후">평일 오후</button>
-          <button type="button" class="chip" data-val="평일 저녁">평일 저녁</button>
-          <button type="button" class="chip" data-val="토요일 오전">토요일 오전</button>
-          <button type="button" class="chip" data-val="유동적으로 가능">유동적으로 가능</button>
-        </div>
+        <label for="timeSlots">선호 시간대</label>
+        <p class="hint">개인 레슨·패키지 등록을 원하실 때만 적어 주세요.</p>
+        <input type="text" id="timeSlots" name="timeSlots" placeholder="예: 월수 10시 or 유동적으로 가능">
       </div>
       <div class="field">
         <label for="channel">에스프리필라테스를 알게 된 경로</label>
@@ -403,7 +397,7 @@
 
 <script>
 (function() {
-  const selections = { goals: [], painAreas: [], intensity: '', timeSlots: [] };
+  const selections = { goals: [], painAreas: [], intensity: '' };
 
   document.querySelectorAll('.chips').forEach(group => {
     const key = group.dataset.group;
@@ -463,7 +457,7 @@
       medicalNote: document.getElementById('medicalNote').value.trim(),
       intensity: selections.intensity,
       classType: document.getElementById('classType').value,
-      timeSlots: selections.timeSlots,
+      timeSlots: document.getElementById('timeSlots').value.trim(),
       channel: document.getElementById('channel').value,
       memo: document.getElementById('memo').value.trim()
     };
