@@ -279,6 +279,11 @@
         </div>
       </div>
       <p class="hint" style="margin-top:-8px;">생년월일 8자리(예: 19950314)를 입력하면 나이가 자동 계산돼요. 스튜디오메이트 등록에 사용됩니다.</p>
+      <div class="field" style="margin-top:14px;">
+        <label for="address">주소 (거주 동네) <span class="req">필수</span></label>
+        <p class="hint">동네까지만 간단히 적어 주세요.</p>
+        <input type="text" id="address" name="address" placeholder="예: 창원 용호동, 상남동" required>
+      </div>
     </section>
 
     <section class="section">
@@ -450,6 +455,7 @@
       gender: document.getElementById('gender').value,
       birthDate: birthInput.value.trim(),
       age: ageInput.value.trim(),
+      address: document.getElementById('address').value.trim(),
       pilatesExp: document.getElementById('pilatesExp').value,
       otherExp: document.getElementById('otherExp').value.trim(),
       goals: selections.goals,
@@ -463,8 +469,8 @@
     };
 
     err.style.display = 'none';
-    if (!payload.name || !payload.phone || !payload.gender || !payload.birthDate || !payload.age || !payload.pilatesExp) {
-      err.textContent = '필수 항목(성함·연락처·성별·생년월일·나이·필라테스 경험)을 모두 입력해 주세요.';
+    if (!payload.name || !payload.phone || !payload.gender || !payload.birthDate || !payload.age || !payload.address || !payload.pilatesExp) {
+      err.textContent = '필수 항목(성함·연락처·성별·생년월일·나이·주소(거주 동네)·필라테스 경험)을 모두 입력해 주세요.';
       err.style.display = 'block';
       return;
     }
