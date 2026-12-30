@@ -345,7 +345,7 @@
       <h2 class="sec-title">4. 선호 수업 스타일</h2>
       <p class="sec-desc">만족도 높은 수업을 위해 취향을 알려주세요.</p>
       <div class="field">
-        <label>선호 수업 강도 <span class="req">필수</span></label>
+        <label>선호 수업 강도</label>
         <div class="chips" data-group="intensity" data-multi="false">
           <button type="button" class="chip" data-val="부드럽고 시원하게">부드럽고 시원하게</button>
           <button type="button" class="chip" data-val="적당히 자극 있게">적당히 자극 있게</button>
@@ -369,8 +369,8 @@
         <input type="text" id="timeSlots" name="timeSlots" placeholder="예: 월수 10시 or 유동적으로 가능">
       </div>
       <div class="field">
-        <label for="channel">에스프리필라테스를 알게 된 경로</label>
-        <select id="channel" name="channel">
+        <label for="channel">에스프리필라테스를 알게 된 경로 <span class="req">필수</span></label>
+        <select id="channel" name="channel" required>
           <option value="">선택</option>
           <option value="네이버 검색·지도">네이버 검색·지도</option>
           <option value="인스타그램">인스타그램</option>
@@ -479,8 +479,8 @@
       err.style.display = 'block';
       return;
     }
-    if (!payload.intensity) {
-      err.textContent = '선호 수업 강도를 선택해 주세요.';
+    if (!payload.channel) {
+      err.textContent = '에스프리필라테스를 알게 된 경로를 선택해 주세요.';
       err.style.display = 'block';
       return;
     }
